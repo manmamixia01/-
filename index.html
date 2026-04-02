@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web ルーレット - プレミアム版</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <!-- サイト全体のヘッダー -->
+    <header class="site-header">
+        <button class="hamburger-menu">
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+        </button>
+        <button class="live-button">ライブ</button>
+    </header>
+
+    <div class="app-container">
+        <!-- 広告バナー -->
+        <div class="ad-banner">
+            <img src="ad_banner.png" alt="広告">
+        </div>
+
+        <header class="header">
+            <!-- プレミアム版の副題を削除 -->
+            <h1>Web ルーレット</h1>
+            <!-- 結果表示エリア（タイトルに重ねて表示） -->
+            <div id="topResultDisplay" class="top-result-display" style="display: none;">
+                <span id="topResultText">--</span>
+            </div>
+        </header>
+
+        <main class="main-content">
+
+            <section class="wheel-section">
+                <div class="wheel-container">
+                    <canvas id="wheelCanvas" width="360" height="360"></canvas>
+                    <div class="center-arrow"></div>
+                    <!-- クリック用の透明な領域 -->
+                    <button id="centerButton" class="center-button" aria-label="回転させる"></button>
+                    <!-- 初期表示用のクリック指示オーバーレイ -->
+                    <div id="clickInstructionOverlay" class="click-instruction-overlay">
+                        クリックして<br>回転させる
+                    </div>
+                </div>
+            </section>
+
+            <section class="controls-section">
+                <!-- ボタンをルーレットの直下に配置 -->
+                <div class="buttons-container">
+                    <button id="startButton" class="btn btn-primary">開始</button>
+                    <button id="resetButton" class="btn btn-secondary">リセット</button>
+                </div>
+
+                <div id="hideItemContainer" class="hide-item-container" style="display: none;">
+                    <button id="hideItemBtn" class="btn-hide">
+                        <span id="hideItemName" class="hide-item-name"></span> を隠す
+                    </button>
+                </div>
+
+                <!-- タブ風コントロールと入力エリア -->
+                <div class="input-container">
+                    <div class="input-tabs">
+                        <button class="tab-btn">タイトル</button>
+                        <button class="tab-btn">編集</button>
+                        <button class="tab-btn">非表示...</button>
+                    </div>
+                    <!-- labelを削除してシンプルなテキストエリアに -->
+                    <textarea id="itemsInput" spellcheck="false" placeholder="項目を入力してください...">
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12</textarea>
+                </div>
+
+                <div class="result-container" style="display: none;">
+                    <h3>結果</h3>
+                    <div id="resultDisplay" class="result-display">--</div>
+                </div>
+            </section>
+
+            <!-- プリセット・カテゴリー選択とフッター -->
+            <p class="text-center">これは、名前またはアイテムをランダムに選択するためのオンラインツールです。また、ランダムな名前ピッカーと呼ばれます, 名前のホイール,
+                またはオンラインルーレット.時には人々が意思決定を行うことは困難です。次に、既存のオプションまたは候補のリストを作成し、そこからランダムに1つを選択します。この場合、当社のツールを使用して決定を下すことができます。シンプルで楽しい。テキストエリア内の名前を変更して、1行に1つの名前を入れることができます。名前は円に描かれます。サークルホイールをクリックするだけで、数秒間回転し始めます。結果は、リスト内の名前の1つをランダムに選択します。デスクトップを使用している場合は、便利なショートカットキーも提供します。
+                <br><br>
+                回転（クリック）を開始するとどうなりますか？このページのプログラムは、ネイティブのjavascript
+                apiによって本当に乱数を生成し、名前の1つを指すようにこの数を計算します。その後、円ホイールは、CSS3-2D方法を使用して回転を開始します。
+            </p>
+            <section class="footer-section">
+                <div class="category-buttons">
+                    <button class="list-btn active">デフォルトホイール</button>
+                    <button class="list-btn">はい/いいえ</button>
+                    <button class="list-btn">都市</button>
+                    <button class="list-btn">動物</button>
+                    <button class="list-btn">スマイリー</button>
+
+                    <button class="list-btn">食事の選択</button>
+                    <button class="list-btn">肉</button>
+                    <button class="list-btn">果物</button>
+                    <button class="list-btn">野菜</button>
+                    <button class="list-btn">デザート</button>
+                    <button class="list-btn">アクティビティ</button>
+
+                    <button class="list-btn">友達アクティビティ</button>
+                    <button class="list-btn">映画ジャンル</button>
+                    <button class="list-btn">ジェスチャー / ピクショナリー</button>
+
+                    <button class="list-btn">どっちがいい？</button>
+                    <button class="list-btn">私は絶対にやったことがない</button>
+                    <button class="list-btn">2つの真実と1つの嘘</button>
+
+                    <button class="list-btn">カテゴリー</button>
+                    <button class="list-btn">曲名当て</button>
+                    <button class="list-btn">スカベンジャーハント</button>
+                </div>
+
+                <div class="clear-data-container">
+                    <button class="clear-data-btn">すべてのデータを消去</button>
+                </div>
+
+                <div class="footer-links">
+                    <a href="#">ホーム</a> <span class="divider">|</span> <a href="#">シンボル</a> <span
+                        class="divider">|</span> <a href="#">フォント 変換</a> <span class="divider">|</span> <a href="#">時計 &
+                        タイマー時計</a> <span class="divider">|</span> <a href="#">ルーレット & くじ引き</a> <span
+                        class="divider">|</span> <a href="#">ユーティリティ</a>
+                    <br>
+                    <a href="#">問題を報告</a> <span class="divider">|</span> <a href="#">プライバシー</a> <span
+                        class="divider">|</span> <a href="#">利用規約</a> <span class="divider">|</span> <a href="#"
+                        class="globe-icon">🌐</a> <span class="divider">|</span> <span class="copyright">© 2026</span>
+                </div>
+
+                <div class="footer-credits">
+                    DESIGNED BY <span class="credit-highlight">PILI.APP</span> IN TAIWAN
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
